@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Me - ソーシャルネットワーキング</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+    color: #1a1a2e;
+    line-height: 1.5;
+    padding-bottom: 80px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: manipulation;
+    overscroll-behavior: none;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(72, 149, 239, 0.3), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ヘッダー */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 60px;
+}
+
+.logo {
+    font-size: 2.2em;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+    letter-spacing: -1px;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-icons a,
+.nav-icons button {
+    font-size: 1.4em;
+    padding: 12px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.nav-icons a:active,
+.nav-icons button:active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    transform: scale(0.95);
+}
+
+/* ボトムナビゲーション */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(102, 126, 234, 0.2);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+    text-decoration: none;
+    color: #6b7280;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex: 1;
+    padding: 12px 8px;
+    transition: all 0.3s ease;
+    border-radius: 16px;
+    margin: 0 6px;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.bottom-nav a .icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 4px;
+    transition: transform 0.3s ease;
+}
+
+.bottom-nav a.active {
+    color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+    font-weight: 700;
+}
+
+.bottom-nav a.active .icon {
+    transform: scale(1.15);
+}
+
+.bottom-nav a:active:not(.active) {
+    background: rgba(102, 126, 234, 0.1);
+    transform: scale(0.95);
+}
+
+/* メインコンテンツ */
+.feed {
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+.feed h2 {
+    margin-bottom: 28px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2em;
+    font-weight: 900;
+}
+
+/* 認証フォーム */
+.auth-container {
+    max-width: 500px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-title {
+    text-align: center;
+    margin-bottom: 36px;
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 18px 24px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: rgba(102, 126, 234, 0.05);
+    margin-bottom: 16px;
+    min-height: 56px;
+    font-weight: 500;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2), 0 8px 24px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn {
+    padding: 18px 32px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    min-height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+.btn-secondary:active {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 24px;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+.auth-link {
+    color: #667eea;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 700;
+    padding: 8px;
+}
+
+/* 投稿フォーム */
+.post-form {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+}
+
+.post-form textarea {
+    width: 100%;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    padding: 18px 20px;
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+    font-size: 17px;
+    background: white;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.post-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+.post-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#charCount {
+    font-size: 14px;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* 投稿 */
+.post {
+    background: white;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 20px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.post::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.post:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.post:hover::before {
+    transform: scaleX(1);
+}
+
+.post-header {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+}
+
+.user-info {
+    flex: 1;
+}
+
+.username {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1a1a2e;
+    font-size: 17px;
+}
+
+.post-time {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.post-content {
+    padding: 0 24px 24px;
+    line-height: 1.7;
+    color: #374151;
+    font-size: 16px;
+}
+
+.post-actions {
+    padding: 20px 24px;
+    border-top: 2px solid rgba(102, 126, 234, 0.1);
+    display: flex;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.03), rgba(118, 75, 162, 0.03));
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-height: 44px;
+}
+
+.action-btn:active {
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.15);
+    transform: scale(0.95);
+}
+
+.action-btn.liked {
+    color: #f093fb;
+    background: rgba(240, 147, 251, 0.15);
+}
+
+/* プロフィール */
+#display-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 4px solid #667eea;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    object-fit: cover;
+    margin: 24px 0;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.edit-form label {
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.edit-form input[type="text"],
+.edit-form textarea {
+    padding: 18px 24px;
+    font-size: 16px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 16px;
+    background: rgba(102, 126, 234, 0.05);
+    transition: all 0.3s ease;
+    min-height: 56px;
+}
+
+.edit-form input[type="text"]:focus,
+.edit-form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+/* 通知 */
+.notifications {
+    list-style: none;
+    padding-left: 0;
+}
+
+.notifications li {
+    padding: 24px 0;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+    font-size: 15px;
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.notifications li:hover {
+    background: rgba(102, 126, 234, 0.05);
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 12px;
+}
+
+.notifications li:last-child {
+    border-bottom: none;
+}
+
+.notifications li strong {
+    color: #667eea;
+    font-weight: 700;
+}
+
+.notifications li .user-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+/* チャット */
+.chat-window {
+    background: white;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 20px;
+    height: calc(100vh - 180px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.chat-header {
+    padding: 24px;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    min-height: 80px;
+}
+
+.back-btn {
+    background: rgba(102, 126, 234, 0.1);
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #667eea;
+    padding: 12px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    min-width: 48px;
+    min-height: 48px;
+    font-weight: 900;
+}
+
+.back-btn:active {
+    background: rgba(102, 126, 234, 0.2);
+    transform: scale(0.95);
+}
+
+.chat-title {
+    font-weight: 700;
+    font-size: 20px;
+    color: #1a1a2e;
+}
+
+.user-list-container {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    cursor: pointer;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+    transition: all 0.3s ease;
+    min-height: 90px;
+}
+
+.user-item:active {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.user-item .user-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+}
+
+.user-item-info {
+    flex: 1;
+}
+
+.user-item-username {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1a1a2e;
+    font-size: 17px;
+}
+
+.user-item-status {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.online-indicator {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.6);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* チャット会話画面 */
+.chat-conversation {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.02), rgba(118, 75, 162, 0.02));
+    -webkit-overflow-scrolling: touch;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 20px;
+    max-width: 85%;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.own {
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.message-bubble {
+    padding: 16px 20px;
+    border-radius: 20px;
+    background: white;
+    word-wrap: break-word;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+}
+
+.message.own .message-bubble {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-bottom-right-radius: 8px;
+    border: none;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.message:not(.own) .message-bubble {
+    border-bottom-left-radius: 8px;
+}
+
+.message-sender {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.message-time {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 6px;
+    opacity: 0.8;
+}
+
+.message.own .message-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.chat-input-container {
+    padding: 24px;
+    border-top: 2px solid rgba(102, 126, 234, 0.1);
+    display: flex;
+    gap: 12px;
+    background: white;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.chat-input {
+    flex: 1;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 24px;
+    padding: 16px 24px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    min-height: 56px;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.chat-input:focus {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+/* 空状態 */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    color: #6b7280;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.6;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.empty-state-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+}
+
+.empty-state-description {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+/* 検索 */
+.search {
+    width: 100%;
+    padding: 18px 24px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 24px;
+    font-size: 16px;
+    background: rgba(102, 126, 234, 0.05);
+    margin-bottom: 24px;
+    min-height: 56px;
+    transition: all 0.3s ease;
+}
+
+.search:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+/* レスポンシブ */
+@media (max-width: 1024px) {
+    .feed {
+        margin: 16px;
+        padding: 24px;
+    }
+
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .chat-window {
+        height: calc(100vh - 140px);
+    }
+}
+
+@media (orientation: landscape) {
+    .chat-window {
+        height: calc(100vh - 100px);
+    }
+}
+
+.window {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.window.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* スクロールバー */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5568d3, #653a8b);
+}
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <nav class="navbar">
+        <div class="logo"><a href="#" onclick="showWindow('home')">Me</a></div>
+        <div class="nav-icons">
+            <span id="userWelcome" class="hidden"></span>
+            <button id="logoutBtn" class="btn btn-secondary hidden" onclick="logout()">ログアウト</button>
+        </div>
+    </nav>
+
+    <!-- ログイン/登録フォーム -->
+    <div id="authContainer" class="auth-container">
+        <div id="loginForm">
+            <h2 class="auth-title">Meへようこそ</h2>
+            <div class="form-group">
+                <input type="text" id="loginUsername" class="form-input" placeholder="ユーザー名">
+            </div>
+            <div class="form-group">
+                <input type="password" id="loginPassword" class="form-input" placeholder="パスワード">
+            </div>
+            <button id="loginBtn" class="btn btn-primary" style="width: 100%;" onclick="login()">ログイン</button>
+            <div class="auth-switch">
+                アカウントをお持ちでない場合は <span id="showRegister" class="auth-link">新規登録</span>
+            </div>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <h2 class="auth-title">新規登録</h2>
+            <div class="form-group">
+                <input type="text" id="registerUsername" class="form-input" placeholder="ユーザー名">
+            </div>
+            <div class="form-group">
+                <input type="email" id="registerEmail" class="form-input" placeholder="メールアドレス">
+            </div>
+            <div class="form-group">
+                <input type="password" id="registerPassword" class="form-input" placeholder="パスワード">
+            </div>
+            <button id="registerBtn" class="btn btn-primary" style="width: 100%;" onclick="register()">登録</button>
+            <div class="auth-switch">
+                既にアカウントをお持ちの場合は <span id="showLogin" class="auth-link">ログイン</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div id="mainContent" class="hidden">
+        <!-- ホーム画面 -->
+        <div id="homeWindow" class="window active">
+            <main class="feed">
+                <h2>ようこそ!これはホーム画面です。</h2>
+                
+                <!-- 投稿作成フォーム -->
+                <div class="post-form">
+                    <textarea id="postContent" placeholder="今何を考えていますか?"></textarea>
+                    <div class="post-form-footer">
+                        <span id="charCount">0/280</span>
+                        <button id="postBtn" class="btn btn-primary" onclick="createPost()">投稿</button>
+                    </div>
+                </div>
+
+                <!-- 投稿一覧 -->
+                <div id="postsContainer"></div>
+
+                <!-- 空状態 -->
+                <div id="feedEmptyState" class="empty-state hidden">
+                    <div class="empty-state-icon">📝</div>
+                    <div class="empty-state-title">投稿がありません</div>
+                    <div class="empty-state-description">最初の投稿を作成してみましょう!</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 知り合いかも画面 -->
+        <div id="findWindow" class="window">
+            <main class="feed">
+                <input type="text" class="search" placeholder="🔍 ユーザーを検索" id="findSearchInput">
+                <h2>コミュニティ</h2>
+                <div id="usersContainer"></div>
+                
+                <div id="findEmptyState" class="empty-state hidden">
+                    <div class="empty-state-icon">👥</div>
+                    <div class="empty-state-title">ユーザーが見つかりません</div>
+                    <div class="empty-state-description">検索条件を変更してみてください</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 通知画面(静的) -->
+        <div id="notificationWindow" class="window">
+            <main class="feed">
+                <h2>通知</h2>
+                <ul class="notifications" id="notificationsList">
+                    <li><div class="user-avatar">1</div><span><strong>@sakura</strong> さんがあなたの投稿にいいねしました ❤️</span></li>
+                    <li><div class="user-avatar">2</div><span><strong>@nakachan</strong> と話が合うかも?</span></li>
+                    <li><div class="user-avatar">3</div><span><strong>@andre</strong> さんがあなたの投稿にいいねしました ❤️</span></li>
+                    <li><div class="user-avatar">4</div><span><strong>@takehiko</strong>  と共通の趣味で盛り上がろう!</span></li>
+                    <li><div class="user-avatar">5</div><span><strong>@michio</strong> さんがあなたの投稿にいいねしました ❤️</span></li>
+                    <li><div class="user-avatar">6</div><span><strong>@steeb jobs</strong> さんがあなたの写真にコメントしました:「美味しそう!」</span></li>
+                    <li><div class="user-avatar">7</div><span><strong>@marina</strong> さんがあなたをフォローしました ✨</span></li>
+                </ul>
+            </main>
+        </div>
+
+        <!-- チャット画面 -->
+        <div id="chatWindow" class="window">
+            <main class="feed">
+                <div class="chat-window">
+                    <!-- ユーザーリスト表示 -->
+                    <div id="userListView">
+                        <div class="chat-header">
+                            <div class="chat-title">チャット</div>
+                        </div>
+                        <div class="user-list-container">
+                            <div id="usersList"></div>
+                        </div>
+                    </div>
+
+                    <!-- チャット会話表示 -->
+                    <div id="conversationView" class="hidden">
+                        <div class="chat-header">
+                            <button class="back-btn" onclick="showUserList()">←</button>
+                            <div class="user-avatar" id="chatUserAvatar"></div>
+                            <div class="chat-title" id="chatUserName"></div>
+                        </div>
+                        <div class="chat-conversation">
+                            <div class="chat-messages" id="chatMessages"></div>
+                            <div class="chat-input-container">
+                                <input type="text" id="chatInput" class="chat-input" placeholder="メッセージを入力...">
+                                <button id="sendBtn" class="btn btn-primary" onclick="sendMessage()">送信</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- チャット空状態 -->
+                <div id="chatEmptyState" class="empty-state hidden">
+                    <div class="empty-state-icon">💬</div>
+                    <div class="empty-state-title">チャットを始めよう</div>
+                    <div class="empty-state-description">ユーザーを選択してメッセージを送信しましょう</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- プロフィール画面 -->
+        <div id="profileWindow" class="window">
+            <main class="feed">
+                <h2>myプロフィール</h2>
+                <p id="display-username">ユーザー名: @user</p>
+                <p id="display-bio">自己紹介: よろしくお願いします!</p>
+                <img id="display-image" src="https://via.placeholder.com/150" alt="profileImage"/>
+                <br><br>
+                <button class="btn btn-primary" onclick="showEditProfile()">プロフィールを編集</button>
+            </main>
+        </div>
+
+        <!-- プロフィール編集画面 -->
+        <div id="editProfileWindow" class="window">
+            <main class="feed">
+                <h2>プロフィールを編集</h2>
+                <form class="edit-form" onsubmit="saveProfile(event)">
+                    <label for="username">ユーザー名:</label>
+                    <input type="text" id="username" name="username" value="">
+                    
+                    <label for="bio">自己紹介:</label>
+                    <textarea id="bio" name="bio" rows="4"></textarea>
+                    
+                    <label for="profile-pic">プロフィール画像URL:</label>
+                    <input type="text" id="profile-pic" name="profile-pic" value="">
+                    
+                    <button type="submit" class="btn btn-primary">保存する</button>
+                    <button type="button" class="btn btn-secondary" onclick="showWindow('profile')">キャンセル</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- ボトムナビゲーション -->
+    <nav class="bottom-nav" id="bottomNav" style="display: none;">
+        <a href="#" onclick="showWindow('home')" id="homeNav" class="active">
+            <span class="icon">🏠</span>
+            <span class="label">ホーム</span>
+        </a>
+        
+        <a href="#" onclick="showWindow('notification')" id="notificationNav">
+            <span class="icon">🔔</span>
+            <span class="label">通知</span>
+        </a>
+
+        <a href="#" onclick="showWindow('find')" id="findNav">
+            <span class="icon">👥</span>
+            <span class="label">コミュニティ</span>
+        </a>
+          
+        <a href="#" onclick="showWindow('chat')" id="chatNav">
+            <span class="icon">💬</span>
+            <span class="label">会話</span>
+        </a>
+        
+        <a href="#" onclick="showWindow('profile')" id="profileNav">
+            <span class="icon">👤</span>
+            <span class="label">プロフィール</span>
+        </a>
+    </nav>
+
+    <script>
+// データストレージ
+let users = [
+    { id: 1, username: 'さくら', email: 'sakura@example.com', password: 'password123', bio: '陸上部', profileImage: 'https://via.placeholder.com/150' },
+    { id: 2, username: 'しんや', email: 'shinya@example.com', password: 'password123', bio: '世界中のコーヒーを制覇したい', profileImage: 'https://via.placeholder.com/150' },
+    { id: 3, username: 'まりな', email: 'maarina@example.com', password: 'password123', bio: '写真が趣味📷', profileImage: 'https://via.placeholder.com/150' },
+    { id: 4, username: 'nakachan', email: 'nakamichi@example.com', password: 'password123', bio: 'やまちゃんが好き❤️', profileImage: 'https://via.placeholder.com/150' },
+    { id: 5, username: 'アンドレ', email: 'andre@example.com', password: 'password123', bio: '旅行と読書、釣りが好き✈️📚', profileImage: 'https://via.placeholder.com/150' }
+];
+
+let posts = [
+    { id: 1, userId: 2, username: 'さくら', content: '今日いい天気だね!散歩しない?', timestamp: Date.now() - 3600000, likes: 5, likedBy: [] },
+    { id: 2, userId: 3, username: 'しんや', content: 'ここのコーヒーあっちゃうまい!', timestamp: Date.now() - 7200000, likes: 8, likedBy: [] },
+    { id: 3, userId: 4, username: 'まりな', content: '夕日の写真!📸 あっちゃ綺麗だった!', timestamp: Date.now() - 10800000, likes: 12, likedBy: [] },
+    { id: 4, userId: 5, username: 'nakachan', content: 'この人あっちゃ可愛いね!!?', timestamp: Date.now() - 10000000, likes: 12, likedBy: [] },
+    { id: 5, userId: 6, username: 'アンドレ', content: '今度ここに釣り行こう', timestamp: Date.now() - 10400000, likes: 12, likedBy: [] }
+];
+
+let messages = [
+    { id: 1, fromUserId: 1, fromUsername: 'さくら', toUserId: 1, content: 'こんにちは!元気ですか?', timestamp: Date.now() - 1800000 },
+    { id: 2, fromUserId: 2, fromUsername: 'しんや', toUserId: 2, content: 'こんにちは!とても元気です、ありがとう😊', timestamp: Date.now() - 1200000 },
+    { id: 3, fromUserId: 3, fromUsername: 'まりな', toUserId: 3, content: 'こんにちは!とても元気です、ありがとう😊', timestamp: Date.now() - 1000000 },
+    { id: 4, fromUserId: 4, fromUsername: 'nakachan', toUserId: 4, content: 'こんにちは!とても元気です、ありがとう😊', timestamp: Date.now() - 900000 },
+    { id: 5, fromUserId: 5, fromUsername: 'アンドレ', toUserId: 5, content: '新しいプロジェクトの件で相談があります', timestamp: Date.now() - 800000 } 
+];
+
+let currentUser = null;
+let selectedChatUser = null;
+let currentWindow = 'home';
+
+// 初期化
+function init() {
+    bindEvents();
+    adjustViewport();
+}
+
+// ビューポート調整
+function adjustViewport() {
+    const viewport = document.querySelector('meta[name=viewport]');
+    if (viewport) {
+        viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+    }
+}
+
+// イベントバインディング
+function bindEvents() {
+    document.getElementById('showRegister').onclick = () => {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('registerForm').classList.remove('hidden');
+    };
+
+    document.getElementById('showLogin').onclick = () => {
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+    };
+
+    const postContent = document.getElementById('postContent');
+    const charCount = document.getElementById('charCount');
+    
+    postContent.oninput = () => {
+        const length = postContent.value.length;
+        charCount.textContent = `${length}/280`;
+        charCount.style.color = length > 280 ? '#f093fb' : '#667eea';
+    };
+
+    document.getElementById('chatInput').onkeypress = (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            sendMessage();
+        }
+    };
+
+    document.getElementById('findSearchInput').oninput = handleFindSearch;
+    
+    document.body.addEventListener('touchstart', function() {}, {passive: true});
+}
+
+// 画面切り替え
+function showWindow(windowName) {
+    document.querySelectorAll('.window').forEach(win => win.classList.remove('active'));
+    
+    const target = document.getElementById(windowName + 'Window');
+    if (target) {
+        target.classList.add('active');
+    }
+
+    document.querySelectorAll('.bottom-nav a').forEach(nav => nav.classList.remove('active'));
+    const navElement = document.getElementById(windowName + 'Nav');
+    if (navElement) {
+        navElement.classList.add('active');
+    }
+
+    currentWindow = windowName;
+
+    if (windowName === 'home') {
+        renderPosts();
+    } else if (windowName === 'find') {
+        renderUsers();
+    } else if (windowName === 'profile') {
+        loadProfile();
+    } else if (windowName === 'chat') {
+        showUserList();
+        renderChatUsers();
+    }
+}
+
+// ユーザーリスト表示(チャット)
+function showUserList() {
+    document.getElementById('userListView').classList.remove('hidden');
+    document.getElementById('conversationView').classList.add('hidden');
+    selectedChatUser = null;
+}
+
+// チャット会話表示
+function showConversation(user) {
+    selectedChatUser = user;
+    document.getElementById('userListView').classList.add('hidden');
+    document.getElementById('conversationView').classList.remove('hidden');
+    
+    const avatar = document.getElementById('chatUserAvatar');
+    const name = document.getElementById('chatUserName');
+    avatar.textContent = user.username[0].toUpperCase();
+    name.textContent = user.username;
+    
+    renderMessages();
+}
+
+// ログイン
+function login() {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+
+    if (!username || !password) {
+        alert('ユーザー名とパスワードを入力してください');
+        return;
+    }
+
+    const user = users.find(u => u.username === username && u.password === password);
+    
+    if (user) {
+        currentUser = user;
+        showMainApp();
+    } else {
+        alert('ユーザー名またはパスワードが間違っています');
+    }
+}
+
+// 新規登録
+function register() {
+    const username = document.getElementById('registerUsername').value.trim();
+    const email = document.getElementById('registerEmail').value.trim();
+    const password = document.getElementById('registerPassword').value.trim();
+
+    if (!username || !email || !password) {
+        alert('すべてのフィールドを入力してください');
+        return;
+    }
+
+    if (users.find(u => u.username === username)) {
+        alert('このユーザー名は既に使用されています');
+        return;
+    }
+
+    if (users.find(u => u.email === email)) {
+        alert('このメールアドレスは既に使用されています');
+        return;
+    }
+
+    const newUser = {
+        id: users.length + 1,
+        username,
+        email,
+        password,
+        bio: 'よろしくお願いします!',
+        profileImage: 'https://via.placeholder.com/150'
+    };
+
+    users.push(newUser);
+    currentUser = newUser;
+    showMainApp();
+}
+
+// メインアプリ表示
+function showMainApp() {
+    document.getElementById('authContainer').classList.add('hidden');
+    document.getElementById('mainContent').classList.remove('hidden');
+    document.getElementById('bottomNav').style.display = 'flex';
+    document.getElementById('userWelcome').textContent = `${currentUser.username}さん`;
+    document.getElementById('userWelcome').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+
+    renderPosts();
+    loadProfile();
+}
+
+// ログアウト
+function logout() {
+    currentUser = null;
+    selectedChatUser = null;
+    document.getElementById('authContainer').classList.remove('hidden');
+    document.getElementById('mainContent').classList.add('hidden');
+    document.getElementById('bottomNav').style.display = 'none';
+    document.getElementById('userWelcome').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    
+    // フォームをクリア
+    document.getElementById('loginUsername').value = '';
+    document.getElementById('loginPassword').value = '';
+    document.getElementById('registerUsername').value = '';
+    document.getElementById('registerEmail').value = '';
+    document.getElementById('registerPassword').value = '';
+    
+    showWindow('home');
+}
+
+// 投稿作成
+function createPost() {
+    if (!currentUser) {
+        alert('ログインしてください');
+        return;
+    }
+
+    const content = document.getElementById('postContent').value.trim();
+    
+    if (!content) {
+        alert('投稿内容を入力してください');
+        return;
+    }
+    if (content.length > 280) {
+        alert('投稿は280文字以内にしてください');
+        return;
+    }
+
+    const newPost = {
+        id: posts.length + 1,
+        userId: currentUser.id,
+        username: currentUser.username,
+        content,
+        timestamp: Date.now(),
+        likes: 0,
+        likedBy: []
+    };
+
+    posts.unshift(newPost);
+    document.getElementById('postContent').value = '';
+    document.getElementById('charCount').textContent = '0/280';
+    renderPosts();
+}
+
+// 投稿一覧表示
+function renderPosts() {
+    const container = document.getElementById('postsContainer');
+    const emptyState = document.getElementById('feedEmptyState');
+    
+    if (posts.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    emptyState.classList.add('hidden');
+    container.innerHTML = posts.map(post => {
+        const isLiked = post.likedBy && post.likedBy.includes(currentUser?.id);
+        return `
+            <div class="post">
+                <div class="post-header">
+                    <div class="user-avatar">${post.username[0].toUpperCase()}</div>
+                    <div class="user-info">
+                        <div class="username">${post.username}</div>
+                        <div class="post-time">${formatTime(post.timestamp)}</div>
+                    </div>
+                </div>
+                <div class="post-content">${post.content}</div>
+                <div class="post-actions">
+                    <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="likePost(${post.id})">
+                        ❤️ ${post.likes}
+                    </button>
+                    <button class="action-btn" onclick="openChatFromPost('${post.username}')">
+                        💬 メッセージ
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// いいね機能
+function likePost(postId) {
+    if (!currentUser) {
+        alert('ログインしてください');
+        return;
+    }
+    
+    const post = posts.find(p => p.id === postId);
+    if (!post) return;
+
+    if (!post.likedBy) post.likedBy = [];
+    
+    const isLiked = post.likedBy.includes(currentUser.id);
+    if (isLiked) {
+        post.likedBy = post.likedBy.filter(id => id !== currentUser.id);
+        post.likes = Math.max(0, post.likes - 1);
+    } else {
+        post.likedBy.push(currentUser.id);
+        post.likes++;
+    }
+    
+    renderPosts();
+}
+
+// 投稿からチャット開始
+function openChatFromPost(username) {
+    const user = users.find(u => u.username === username && u.id !== currentUser.id);
+    if (user) {
+        showWindow('chat');
+        setTimeout(() => showConversation(user), 100);
+    } else {
+        alert('そのユーザーとはチャットできません');
+    }
+}
+
+// ユーザー一覧表示(知り合いかも)
+function renderUsers() {
+    const container = document.getElementById('usersContainer');
+    const emptyState = document.getElementById('findEmptyState');
+    
+    if (!currentUser) return;
+    
+    const otherUsers = users.filter(u => u.id !== currentUser.id);
+    
+    if (otherUsers.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    emptyState.classList.add('hidden');
+    container.innerHTML = otherUsers.map(user => `
+        <div class="user-item" onclick="openUserProfile('${user.username}')">
+            <div class="user-avatar">${user.username[0].toUpperCase()}</div>
+            <div class="user-item-info">
+                <div class="user-item-username">${user.username}</div>
+                <div class="user-item-status">${user.bio || 'よろしくお願いします!'}</div>
+            </div>
+            <div class="online-indicator"></div>
+        </div>
+    `).join('');
+}
+
+// チャットユーザー表示
+function renderChatUsers() {
+    const container = document.getElementById('usersList');
+    if (!currentUser) return;
+    
+    const otherUsers = users.filter(u => u.id !== currentUser.id);
+    
+    if (otherUsers.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-description">他のユーザーがいません</div></div>';
+        return;
+    }
+    
+    container.innerHTML = otherUsers.map(user => {
+        const lastMessage = getLastMessageWith(user.id);
+        return `
+            <div class="user-item" onclick="showConversation({id: ${user.id}, username: '${user.username}'})">
+                <div class="user-avatar">${user.username[0].toUpperCase()}</div>
+                <div class="user-item-info">
+                    <div class="user-item-username">${user.username}</div>
+                    <div class="user-item-status">
+                        ${lastMessage ? lastMessage.content.slice(0, 30) + (lastMessage.content.length > 30 ? '...' : '') : 'まだメッセージがありません'}
+                    </div>
+                </div>
+                <div class="online-indicator"></div>
+            </div>
+        `;
+    }).join('');
+}
+
+// 最後のメッセージを取得
+function getLastMessageWith(userId) {
+    if (!currentUser) return null;
+    const userMessages = messages.filter(m => 
+        (m.fromUserId === currentUser.id && m.toUserId === userId) ||
+        (m.fromUserId === userId && m.toUserId === currentUser.id)
+    ).sort((a, b) => a.timestamp - b.timestamp);
+    return userMessages.length > 0 ? userMessages[userMessages.length - 1] : null;
+}
+
+// メッセージ送信
+function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const content = input.value.trim();
+    
+    if (!content || !selectedChatUser || !currentUser) {
+        if (!currentUser) alert('ログインしてください');
+        return;
+    }
+
+    const newMessage = {
+        id: messages.length + 1,
+        fromUserId: currentUser.id,
+        fromUsername: currentUser.username,
+        toUserId: selectedChatUser.id,
+        content,
+        timestamp: Date.now()
+    };
+
+    messages.push(newMessage);
+    input.value = '';
+    renderMessages();
+    
+    // スクロールを最下部に
+    setTimeout(() => {
+        const chatMessages = document.getElementById('chatMessages');
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 100);
+}
+
+// メッセージ表示
+function renderMessages() {
+    const container = document.getElementById('chatMessages');
+    
+    if (!selectedChatUser || !currentUser) {
+        container.innerHTML = '';
+        return;
+    }
+
+    const chatMessages = messages.filter(m => 
+        (m.fromUserId === currentUser.id && m.toUserId === selectedChatUser.id) ||
+        (m.fromUserId === selectedChatUser.id && m.toUserId === currentUser.id)
+    ).sort((a, b) => a.timestamp - b.timestamp);
+
+    if (chatMessages.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">👋</div>
+                <div class="empty-state-title">${selectedChatUser.username}との会話を始めよう</div>
+                <div class="empty-state-description">最初のメッセージを送信しましょう</div>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = chatMessages.map(message => `
+        <div class="message ${message.fromUserId === currentUser.id ? 'own' : ''}">
+            <div class="message-bubble">
+                ${message.fromUserId !== currentUser.id ? `<div class="message-sender">${message.fromUsername}</div>` : ''}
+                <div>${message.content}</div>
+                <div class="message-time">${formatTime(message.timestamp)}</div>
+            </div>
+        </div>
+    `).join('');
+
+    // スクロールを最下部に
+    setTimeout(() => {
+        container.scrollTop = container.scrollHeight;
+    }, 100);
+}
+
+// プロフィール読み込み
+function loadProfile() {
+    if (!currentUser) return;
+
+    const username = currentUser.username;
+    const bio = currentUser.bio || 'よろしくお願いします!';
+    const image = currentUser.profileImage || 'https://via.placeholder.com/150';
+
+    const unameEl = document.getElementById('display-username');
+    const bioEl = document.getElementById('display-bio');
+    const imgEl = document.getElementById('display-image');
+
+    if (unameEl) unameEl.textContent = `ユーザー名: @${username}`;
+    if (bioEl) bioEl.textContent = `自己紹介: ${bio}`;
+    if (imgEl) imgEl.src = image;
+
+    // 編集フォームにも値を設定
+    const usernameInput = document.getElementById('username');
+    const bioInput = document.getElementById('bio');
+    const profilePicInput = document.getElementById('profile-pic');
+
+    if (usernameInput) usernameInput.value = `@${username}`;
+    if (bioInput) bioInput.value = bio;
+    if (profilePicInput) profilePicInput.value = image;
+}
+
+// プロフィール編集画面表示
+function showEditProfile() {
+    loadProfile();
+    showWindow('editProfile');
+}
+
+// プロフィール保存
+function saveProfile(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('username').value.replace('@', '');
+    const bio = document.getElementById('bio').value;
+    const image = document.getElementById('profile-pic').value;
+
+    // 現在のユーザー情報を更新
+    if (currentUser) {
+        currentUser.bio = bio;
+        currentUser.profileImage = image;
+        
+        // ユーザー配列内の情報も更新
+        const userIndex = users.findIndex(u => u.id === currentUser.id);
+        if (userIndex !== -1) {
+            users[userIndex].bio = bio;
+            users[userIndex].profileImage = image;
+        }
+    }
+
+    alert('プロフィールを保存しました!');
+    showWindow('profile');
+    loadProfile();
+}
+
+// ユーザープロフィール開く(知り合いかもから)
+function openUserProfile(username) {
+    // 簡単な実装:チャット画面に移動
+    const user = users.find(u => u.username === username);
+    if (user) {
+        showWindow('chat');
+        setTimeout(() => showConversation(user), 100);
+    }
+}
+
+// 検索処理(知り合いかも検索)
+function handleFindSearch(event) {
+    const query = event.target.value.toLowerCase().trim();
+    filterUsers(query);
+}
+
+// ユーザーフィルタリング
+function filterUsers(query) {
+    const container = document.getElementById('usersContainer');
+    const emptyState = document.getElementById('findEmptyState');
+    
+    if (!currentUser) return;
+
+    let filteredUsers;
+    if (!query) {
+        filteredUsers = users.filter(u => u.id !== currentUser.id);
+    } else {
+        filteredUsers = users.filter(u => 
+            u.id !== currentUser.id &&
+            (u.username.toLowerCase().includes(query) ||
+             (u.bio && u.bio.toLowerCase().includes(query)))
+        );
+    }
+
+    if (filteredUsers.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    emptyState.classList.add('hidden');
+    container.innerHTML = filteredUsers.map(user => `
+        <div class="user-item" onclick="openUserProfile('${user.username}')">
+            <div class="user-avatar">${user.username[0].toUpperCase()}</div>
+            <div class="user-item-info">
+                <div class="user-item-username">${user.username}</div>
+                <div class="user-item-status">${user.bio || 'よろしくお願いします!'}</div>
+            </div>
+            <div class="online-indicator"></div>
+        </div>
+    `).join('');
+}
+
+// 時間フォーマット
+function formatTime(timestamp) {
+    const now = Date.now();
+    const diff = now - timestamp;
+    
+    if (diff < 60000) return 'たった今';
+    if (diff < 3600000) return `${Math.floor(diff / 60000)}分前`;
+    if (diff < 86400000) return `${Math.floor(diff / 3600000)}時間前`;
+    if (diff < 604800000) return `${Math.floor(diff / 86400000)}日前`;
+    
+    const date = new Date(timestamp);
+    return `${date.getMonth() + 1}/${date.getDate()}`;
+}
+
+// DOMが読み込まれた後に初期化実行
+document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
